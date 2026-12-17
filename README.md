@@ -10,6 +10,13 @@ Automatically generates a rolling forecast for the remainder of the fiscal year 
 - Enables real-time what-if analysis with revenue, cost, and one-time item toggles
 - Exports full year P&L, variance analysis, and scenario outputs as CSV
 
+## Results at a Glance
+
+![Rolling forecast](assets/rolling_forecast.svg)
+
+- Six months of actuals roll into a six-month trend projection, giving a full-year revenue estimate of **$5.78M**
+- The forecast re-runs each month as new actuals land, so the full-year view stays current
+
 ## Why It Matters
 Most companies update their forecast by manually adjusting a spreadsheet every month. This tool takes actual results, identifies the underlying trend automatically, and projects the rest of the year in real time. Instead of spending a week rebuilding the forecast, an FP&A analyst spends 10 minutes reviewing and adjusting assumptions. That is the difference between reactive reporting and proactive financial planning.
 
