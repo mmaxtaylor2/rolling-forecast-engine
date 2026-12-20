@@ -2,6 +2,8 @@
 
 **Skills:** Python (pandas, NumPy, scikit-learn, Plotly) · Streamlit · rolling forecasts · variance analysis · backtesting
 
+**Keywords:** Rolling forecast · Reforecasting · Budget vs. forecast · Forecast accuracy · Financial planning
+
 Each month a new set of actuals comes in and the rest of the year has to be reforecast. This app detects how many months of actuals exist, forecasts the remaining months, and compares the new full-year view to the original budget.
 
 ![Rolling forecast](assets/rolling_forecast.svg)
