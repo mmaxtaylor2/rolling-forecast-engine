@@ -1,40 +1,32 @@
 # Rolling Forecast Engine
 
-Automatically generates a rolling forecast for the remainder of the fiscal year using actual results, tracks variance against the original budget, and enables real-time what-if scenario analysis — replacing the manual monthly reforecast process with a dynamic, driver-based planning tool.
+**Skills:** Python (pandas, NumPy, scikit-learn, Plotly) · Streamlit · rolling forecasts · variance analysis · backtesting
 
-## What It Does
-- Detects how many months of actuals exist and automatically forecasts the remainder of the year
-- Offers three forecasting methods: linear regression trend, trailing 3-month average, and growth rate projection
-- Tracks how the rolling forecast has moved vs the original budget and identifies the top drivers of change
-- Backtests forecast accuracy using historical actuals to validate model reliability
-- Enables real-time what-if analysis with revenue, cost, and one-time item toggles
-- Exports full year P&L, variance analysis, and scenario outputs as CSV
-
-## Results at a Glance
+Each month a new set of actuals comes in and the rest of the year has to be reforecast. This app detects how many months of actuals exist, forecasts the remaining months, and compares the new full-year view to the original budget.
 
 ![Rolling forecast](assets/rolling_forecast.svg)
 
-- Six months of actuals roll into a six-month trend projection, giving a full-year revenue estimate of **$5.78M**
-- The forecast re-runs each month as new actuals land, so the full-year view stays current
+**What I found** (sample data)
+- **Six months of actuals plus a six-month trend projection give full-year revenue of about $5.78M**
+- Revenue in the actuals grows about $6K a month on a straight-line trend, which is what the projection carries forward
+- The forecast reruns as each new month of actuals lands, so the full-year number stays current
 
-## Why It Matters
-Most companies update their forecast by manually adjusting a spreadsheet every month. This tool takes actual results, identifies the underlying trend automatically, and projects the rest of the year in real time. Instead of spending a week rebuilding the forecast, an FP&A analyst spends 10 minutes reviewing and adjusting assumptions. That is the difference between reactive reporting and proactive financial planning.
+**What it does:** three forecast methods (linear trend, trailing 3-month average, growth rate), a reforecast-vs-budget driver table, backtesting on past actuals, what-if toggles for revenue, costs and one-time items, and CSV export.
 
-## Tech Stack
-Python • Streamlit • Pandas • NumPy • Scikit-Learn • Plotly
-
-## How to Run
-git clone https://github.com/mmaxtaylor2/rolling-forecast-engine
-cd rolling-forecast-engine
+**Run it:**
+```bash
 pip install -r requirements.txt
 streamlit run app.py
+```
 
-## Key Features
-- Three forecast methods selectable in real time
-- Actuals vs forecast clearly distinguished throughout
-- Forecast accuracy backtesting using holdout validation
-- What-if scenario toggles updating full year EBITDA live
-- Reforecast driver analysis showing what moved vs original budget
+## Pipeline
 
-## Skills
-FP&A • Rolling Forecast • Driver-Based Planning • Variance Analysis • Linear Regression • Python • Streamlit • Pandas • NumPy • Scikit-Learn • Plotly • Workflow Automation
+```mermaid
+flowchart LR
+    S0["Actuals CSV"]
+    S1["Split actuals<br/>and open months"]
+    S2["Forecast<br/>3 methods"]
+    S3["Full-year view<br/>vs. budget"]
+    S4["Backtest and<br/>what-if"]
+    S0 --> S1 --> S2 --> S3 --> S4
+```
